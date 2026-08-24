@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#0D1117] text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCAI 2100: Week 2 - Resistance, Assistive Origins, & Abstract Engines</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              50: '#FDF2F2',
+              500: '#DC2626',
+              700: '#991B1B',
+              900: '#450A0A',
+            },
+            brass: {
+              400: '#FACC15',
+              500: '#D97706',
+              600: '#B45309',
+            },
+            engine: {
+              card: '#161B22',
+              border: '#30363D',
+              panel: '#21262D',
+              steel: '#8B949E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d97706;
+    }
+    .carbon-paper {
+      background: radial-gradient(circle at 50% 50%, #1c2128 0%, #0d1117 100%);
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-sans bg-[#0D1117] text-slate-200 antialiased selection:bg-brass-500 selection:text-black">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-50 bg-[#0D1117]/95 backdrop-blur-md border-b border-engine-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand & Title -->
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brass-500 to-crimson-700 flex items-center justify-center text-slate-950 font-bold text-lg shadow-lg shadow-brass-500/10">
+          <i class="fa-solid fa-gears"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs font-mono uppercase tracking-widest text-brass-400 font-semibold">HCAI 2100: Computing, Labor and Power in History and Society</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800/50 font-mono flex items-center gap-1">
+              <i class="fa-solid fa-shield-halved text-[10px]"></i> UNC Charlotte Enterprise Data Protected
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-serif font-bold text-slate-100 tracking-tight">
+            Week 2: Resistance, Assistive Origins, and Abstract Engines (1800s–1840s)
+          </h1>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="hidden lg:flex items-center space-x-1 bg-engine-card p-1.5 rounded-xl border border-engine-border">
+        <button onclick="switchTab('simulation')" id="tab-btn-simulation" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-all flex items-center space-x-2 bg-brass-500 text-slate-950 shadow-md">
+          <i class="fa-solid fa-comments text-xs"></i>
+          <span>1. Module 2.1 Simulation</span>
+        </button>
+        <button onclick="switchTab('lab')" id="tab-btn-lab" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center space-x-2">
+          <i class="fa-solid fa-keyboard text-xs"></i>
+          <span>2. Assistive & Engine Lab</span>
+        </button>
+        <button onclick="switchTab('workflow')" id="tab-btn-workflow" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center space-x-2">
+          <i class="fa-solid fa-diagram-project text-xs"></i>
+          <span>3. UNC Charlotte Gem Guide</span>
+        </button>
+        <button onclick="switchTab('architect')" id="tab-btn-architect" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center space-x-2">
+          <i class="fa-solid fa-cube text-xs"></i>
+          <span>4. Gem Architect</span>
+        </button>
+        <button onclick="switchTab('reflection')" id="tab-btn-reflection" class="nav-tab px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition-all flex items-center space-x-2">
+          <i class="fa-solid fa-pen-nib text-xs"></i>
+          <span>5. Deliverable & Matrix</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <div class="lg:hidden">
+        <button onclick="toggleMobileMenu()" class="p-2 text-slate-400 hover:text-slate-100 focus:outline-none">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Container -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-engine-card border-b border-engine-border px-4 pt-2 pb-4 space-y-2 text-xs">
+      <button onclick="switchTab('simulation'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg font-medium text-brass-400 bg-brass-500/10">1. Module 2.1 Dual Simulation</button>
+      <button onclick="switchTab('lab'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-300">2. Assistive & Engine Lab</button>
+      <button onclick="switchTab('workflow'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-300">3. UNC Charlotte Gem Methodology</button>
+      <button onclick="switchTab('architect'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-300">4. Gem Architect Tool</button>
+      <button onclick="switchTab('reflection'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg font-medium text-slate-300">5. Deliverable & Matrix Workspace</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto">
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: HISTORICAL SIMULATION MODULE 2.1 (LUDDITE TRIAL & BABBAGE WORKSHOP) -->
+    <!-- ========================================================================= -->
+    <section id="tab-simulation" class="space-y-8">
+      
+      <!-- Module Intro Banner -->
+      <div class="relative bg-gradient-to-r from-crimson-900/40 via-engine-card to-brass-600/20 border border-brass-500/30 rounded-2xl p-6 sm:p-8 overflow-hidden shadow-2xl">
+        <div class="relative z-10 max-w-4xl space-y-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brass-500/10 border border-brass-500/30 text-brass-400 text-xs font-mono uppercase tracking-wider">
+            <i class="fa-solid fa-masks-theater"></i> Simulation Module 2.1: Dual Perspective Encounters
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-100">
+            The Luddite Trial (Nottingham 1812) & Lovelace's Study (London 1843)
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Deconstruct the historical myth of "Luddism" by interrogating <strong>General Ned Ludd</strong> on trial in Nottingham, then transition to London to engage <strong>Ada Lovelace</strong> on Note G and the boundaries of computational agency.
+          </p>
+        </div>
+      </div>
+
+      <!-- Simulation Persona Switcher Bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between bg-engine-card border border-engine-border p-4 rounded-2xl gap-4">
+        <div class="flex items-center space-x-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-400"><i class="fa-solid fa-sliders text-brass-400"></i> Active Simulation Persona:</span>
+          <div class="flex bg-engine-panel p-1 rounded-xl border border-engine-border">
+            <button onclick="setSimPersona('ludd')" id="persona-btn-ludd" class="px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 bg-crimson-700 text-white shadow">
+              <i class="fa-solid fa-hammer"></i>
+              <span>Part 1: General Ned Ludd (Nottingham 1812)</span>
+            </button>
+            <button onclick="setSimPersona('lovelace')" id="persona-btn-lovelace" class="px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 text-slate-400 hover:text-slate-200">
+              <i class="fa-solid fa-atom"></i>
+              <span>Part 2: Countess Ada Lovelace (London 1843)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="persona-context-badge" class="px-3 py-1 rounded-full bg-crimson-950/80 border border-crimson-800 text-crimson-300 text-xs font-mono flex items-center gap-1">
+          <i class="fa-solid fa-scale-unbalanced-flip"></i> Nottingham Assizes Court Room
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Panel: Interactive AI Persona Dialogue System (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col bg-engine-card border border-engine-border rounded-2xl shadow-xl overflow-hidden h-[680px]">
+          
+          <!-- Chat Header -->
+          <div class="p-4 bg-engine-panel border-b border-engine-border flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="relative">
+                <div id="sim-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-crimson-700 to-amber-700 flex items-center justify-center text-white font-bold text-xl shadow">
+                  <i id="sim-avatar-icon" class="fa-solid fa-user-shield"></i>
+                </div>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-engine-card rounded-full"></span>
+              </div>
+              <div>
+                <h3 id="sim-persona-name" class="font-serif font-bold text-slate-100 text-lg leading-tight">General Ned Ludd</h3>
+                <p id="sim-persona-title" class="text-xs text-slate-400">Simulated AI Persona • Spokesperson for Framework Knitters (1812)</p>
+              </div>
+            </div>
+
+            <!-- Dynamic Gauge Indicator -->
+            <div class="text-right">
+              <span id="gauge-label" class="text-[10px] uppercase tracking-wider font-mono text-slate-400 block">Worker Resistance Index</span>
+              <div class="flex items-center space-x-2 mt-1">
+                <div class="w-24 bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
+                  <div id="metric-bar" class="bg-gradient-to-r from-brass-500 to-crimson-500 h-full transition-all duration-500" style="width: 85%;"></div>
+                </div>
+                <span id="metric-val" class="font-mono text-xs text-brass-400 font-bold">85%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat History Dialogue Container -->
+          <div id="sim-chat-box" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-950/40 font-sans text-sm">
+            
+            <!-- Default System Message for Ned Ludd -->
+            <div id="sim-intro-msg" class="p-4 bg-crimson-950/30 border border-crimson-800/50 rounded-2xl text-slate-200 space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono text-crimson-400 font-bold">
+                <span><i class="fa-solid fa-gavel"></i> NOTTINGHAM ASSIZES COURT (1812)</span>
+                <span>PRIMARY SOURCE: DECLARATION OF THE FRAMEWORK KNITTERS</span>
+              </div>
+              <p class="italic text-xs text-slate-300">
+                "Hear me, Magistrate! You label us 'technophobes' and 'vandals,' yet our hammers break not progress, but 'deceitful malice'! The wide-frame stocking machines are used by greedy masters to cut wages by two-thirds and produce fraudulent, un-fashioned web cloth. We do not hate machinery—we hate machine-enabled tyranny!"
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Quick Action Stances / Preset Inputs -->
+          <div id="sim-stance-bar" class="px-4 py-2 bg-engine-panel border-t border-engine-border flex items-center gap-2 overflow-x-auto text-xs">
+            <!-- Will be dynamically updated by setSimPersona -->
+          </div>
+
+          <!-- Input Area -->
+          <div class="p-3 bg-engine-card border-t border-engine-border flex items-center space-x-2">
+            <input type="text" id="sim-input" placeholder="Interrogate the persona or present historical arguments..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brass-500">
+            <button onclick="sendSimMessage()" class="px-4 py-2.5 bg-brass-500 hover:bg-brass-600 text-slate-950 font-bold rounded-xl text-sm transition-all flex items-center space-x-1 shadow-md">
+              <span>Send</span>
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right Panel: Historical Context & Key Artifact Cards (5 cols) -->
+        <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
+          
+          <!-- Primary Source Anchor Card 1: Luddite Manifesto -->
+          <div class="bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-engine-border pb-3">
+              <h3 class="font-serif font-bold text-slate-100 text-lg flex items-center gap-2">
+                <i class="fa-solid fa-scroll text-crimson-500"></i> Primary Source: Luddite Manifesto (1812)
+              </h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-crimson-950 text-crimson-300 border border-crimson-800">Nottingham</span>
+            </div>
+            
+            <blockquote class="text-xs text-slate-300 italic border-l-2 border-crimson-500 pl-3 py-1 bg-slate-950/50 rounded-r-lg">
+              "Whereas by the charter granted by our late Sovereign Lord Charles II... certain rights were given to the Framework Knitters to break and destroy all manner of frames... that make deceitful malice fabric..."
+              <span class="block text-[10px] font-mono text-slate-400 mt-1 uppercase">— Declaration of the Framework Knitters (1812)</span>
+            </blockquote>
+
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong>Key Concept:</strong> Luddism was not a blind hatred of technology, but a political defense against labor degradation, wage slashing, and loss of workplace agency.
+            </p>
+          </div>
+
+          <!-- Primary Source Anchor Card 2: Lovelace Note G -->
+          <div class="bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-engine-border pb-3">
+              <h3 class="font-serif font-bold text-slate-100 text-lg flex items-center gap-2">
+                <i class="fa-solid fa-brain text-brass-400"></i> Primary Source: Lovelace Note G (1843)
+              </h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">Analytical Engine</span>
+            </div>
+
+            <blockquote class="text-xs text-slate-300 italic border-l-2 border-brass-500 pl-3 py-1 bg-slate-950/50 rounded-r-lg">
+              "The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform. Its province is to assist us in making available what we are already acquainted with."
+              <span class="block text-[10px] font-mono text-slate-400 mt-1 uppercase">— Ada Lovelace, Note G (1843)</span>
+            </blockquote>
+
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong>AI Literacy Insight:</strong> Lovelace established the fundamental boundary between programmed deterministic automation and true originative agency—a key tool for demystifying modern AGI hype.
+            </p>
+          </div>
+
+          <!-- Primary Source Anchor Card 3: Assistive Origins -->
+          <div class="bg-engine-card border border-engine-border rounded-2xl p-5 shadow-xl space-y-3">
+            <div class="flex items-center justify-between border-b border-engine-border pb-2">
+              <h4 class="font-serif font-bold text-slate-200 text-base flex items-center gap-2">
+                <i class="fa-solid fa-hands-holding-child text-emerald-400"></i> Assistive Origins: Turri's Typewriter (1808)
+              </h4>
+              <span class="text-[10px] font-mono text-emerald-400">Pellegrino Turri</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              In 1808, Italian inventor Pellegrino Turri built one of the earliest working typewriters for Countess Carolina Fantoni da Fivizzano, a blind aristocrat, enabling her to write private letters without a sighted scribe. As explored in Sara Hendren's <em>What Can a Body Do?</em>, disabled users and adaptive needs catalyzed fundamental computing input modalities.
+            </p>
+          </div>
+
+          <!-- Primary Source Anchor Card 4: Transcendentalist Critique -->
+          <div class="bg-engine-card border border-engine-border rounded-2xl p-5 shadow-xl space-y-3">
+            <div class="flex items-center justify-between border-b border-engine-border pb-2">
+              <h4 class="font-serif font-bold text-slate-200 text-base flex items-center gap-2">
+                <i class="fa-solid fa-tree text-teal-400"></i> Transcendentalist Critique: Emerson & Thoreau (1830s–1850s)
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-800">Concord Circle</span>
+            </div>
+            <blockquote class="text-xs text-slate-300 italic border-l-2 border-teal-500 pl-3 py-1 bg-slate-950/50 rounded-r-lg">
+              "Men have become the tools of their tools... We do not ride upon the railroad; it rides upon us."
+              <span class="block text-[10px] font-mono text-slate-400 mt-1 uppercase">— Henry David Thoreau, Walden (1854)</span>
+            </blockquote>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <strong>Human-Centered Insight:</strong> Emerson and Thoreau warned against technological inversion—a state where efficiency and mechanical speed displace human contemplation, autonomy, and moral agency.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: ASSISTIVE ORIGINS & ENGINE LABORATORY (TURRI & LOVELACE INTERACTION) -->
+    <!-- ========================================================================= -->
+    <section id="tab-lab" class="hidden space-y-8">
+      
+      <div class="border-b border-engine-border pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brass-500/10 border border-brass-500/30 text-brass-400 text-xs font-mono mb-2">
+          <i class="fa-solid fa-microchip"></i> Interactive Historical Mechanics Lab
+        </div>
+        <h2 class="text-3xl font-serif font-bold text-slate-100">
+          Assistive Interfaces (1808) & Deterministic Calculation (1843)
+        </h2>
+        <p class="text-slate-400 text-sm mt-1 max-w-3xl">
+          Explore how adaptive needs catalyzed physical computing modalities (Turri's tactile key levers) and test Lovelace's Note G dictum against deterministic machine execution versus modern AGI hype.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Lab Module 1: Turri's 1808 Tactile Typewriter Simulator -->
+        <div class="bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-engine-border pb-3">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 block font-semibold">Assistive Technology Origin</span>
+              <h3 class="font-serif font-bold text-slate-100 text-xl flex items-center gap-2">
+                <i class="fa-solid fa-keyboard text-emerald-400"></i> Pellegrino Turri's Tactile Carbon Loom (1808)
+              </h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-mono">Reggio Emilia, Italy</span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Pellegrino Turri invented the first working carbon-paper typewriter to allow Countess Carolina Fantoni da Fivizzano—who was blind—to write private letters independently. Test how key levers convert physical keystrokes into carbon ribbon impressions on paper.
+          </p>
+
+          <!-- Typewriter Simulator Box -->
+          <div class="carbon-paper border border-engine-border rounded-xl p-4 space-y-3 shadow-inner">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <span><i class="fa-solid fa-feather text-emerald-400"></i> Carbon Paper Impression Feed</span>
+              <span>Countess Carolina's Desk</span>
+            </div>
+
+            <div id="carbon-text-display" class="bg-slate-950/80 border border-slate-800 rounded-lg p-4 font-mono text-emerald-300 text-sm min-h-[100px] flex items-center justify-center text-center italic">
+              [Carbon ribbon impression will render here as key levers strike...]
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-xs font-mono text-slate-400 block">Type message to simulate key lever action:</label>
+              <input type="text" id="turri-input" oninput="simulateTurriTypewriter()" placeholder="Type a message to Countess Carolina..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-400 font-mono">
+            </div>
+
+            <div id="turri-mechanics-note" class="text-[11px] font-mono text-slate-400 text-right italic">
+              Key Lever Status: Ready. Carbon Ribbon Tension: Optimal.
+            </div>
+          </div>
+
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-2">
+            <h4 class="font-bold text-emerald-400 font-mono flex items-center gap-1.5">
+              <i class="fa-solid fa-book-open"></i> Sara Hendren (What Can a Body Do?) Analysis:
+            </h4>
+            <p class="text-slate-300 leading-relaxed">
+              Standard computing keyboards, QWERTY layouts, and tactile interfaces did not emerge from militarized labs, but from adaptive accommodations built to grant autonomy to disabled users.
+            </p>
+          </div>
+        </div>
+
+        <!-- Lab Module 2: Lovelace Analytical Engine & Note G Calculator -->
+        <div class="bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-engine-border pb-3">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-brass-400 block font-semibold">Algorithmic Agency Bounds</span>
+              <h3 class="font-serif font-bold text-slate-100 text-xl flex items-center gap-2">
+                <i class="fa-solid fa-microchip text-brass-400"></i> Lovelace's Note G Engine Execution
+              </h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-amber-950 text-brass-300 border border-amber-800 text-xs font-mono">London 1843</span>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ada Lovelace's Note G established that machines execute explicit instructions but cannot originate original thought. Test execution streams to evaluate machine bounds.
+          </p>
+
+          <!-- Execution Stream Box -->
+          <div class="bg-slate-950 border border-engine-border rounded-xl p-4 space-y-3 shadow-inner">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <span><i class="fa-solid fa-gears text-brass-400"></i> Babbage Analytical Engine Card Chain</span>
+              <span id="engine-status" class="text-brass-400">Standby</span>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-xs font-mono text-slate-400 block">Select Instruction Punch Card Stream:</label>
+              <select id="engine-algo" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-brass-400 font-mono">
+                <option value="bernoulli">1843 Bernoulli Numbers Computation (Note G)</option>
+                <option value="weave">Jacquard Pattern Weave Matrix (1804 Machine)</option>
+                <option value="llm">Modern LLM Statistical Next-Token Prediction</option>
+              </select>
+            </div>
+
+            <button onclick="runEngineSimulation()" class="w-full py-2 bg-brass-500 hover:bg-brass-600 text-slate-950 font-bold text-xs rounded-lg transition-all flex items-center justify-center gap-2 shadow font-mono">
+              <i class="fa-solid fa-play"></i> Execute Analytical Card Stream
+            </button>
+
+            <!-- Console Output -->
+            <div id="engine-trace" class="bg-black/80 border border-slate-800 rounded-lg p-3 font-mono text-[11px] text-slate-300 min-h-[90px] space-y-1">
+              > System Initialized.<br>
+              > Ready to ingest operational variable cards...
+            </div>
+          </div>
+
+          <!-- Lovelace Verdict Note -->
+          <div id="lovelace-verdict" class="bg-amber-950/40 border border-amber-800/50 p-4 rounded-xl text-xs text-brass-300 italic leading-relaxed">
+            "The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform." — Ada Lovelace (Note G, 1843)
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: UNC CHARLOTTE ENTERPRISE GEM METHODOLOGY GUIDE -->
+    <!-- ========================================================================= -->
+    <section id="tab-workflow" class="hidden space-y-8">
+      
+      <div class="border-b border-engine-border pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brass-500/10 border border-brass-500/30 text-brass-400 text-xs font-mono mb-2">
+          <i class="fa-solid fa-shield-halved"></i> UNC Charlotte Enterprise Data Protected Workflow
+        </div>
+        <h2 class="text-3xl font-serif font-bold text-slate-100">
+          Building Custom Historical Gems with Gemini Notebooks
+        </h2>
+        <p class="text-slate-400 text-sm mt-1 max-w-3xl">
+          Learn how to collect primary sources, ingest archival text into Gemini Notebooks, and construct custom historical personas without relying on external APIs or risking data privacy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Step 1 Card -->
+        <div class="bg-engine-card border border-engine-border rounded-2xl p-6 space-y-4 relative overflow-hidden">
+          <div class="w-10 h-10 rounded-xl bg-brass-500/10 border border-brass-500/30 text-brass-400 flex items-center justify-center font-mono font-bold text-lg">
+            01
+          </div>
+          <h3 class="font-serif font-bold text-slate-100 text-lg">Harvest Source Materials</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Collect primary documents such as Ada Lovelace's <em>Note G</em> (1843), the <em>Declaration of the Framework Knitters</em> (1812), or museum objects like the Science and Industry Museum's Jacquard Loom study.
+          </p>
+          <div class="text-[11px] font-mono text-slate-400 bg-slate-950 p-3 rounded-xl border border-slate-800">
+            Recommended: Save PDFs, transcribing letters, and archival quotes directly to your research folder.
+          </div>
+        </div>
+
+        <!-- Step 2 Card -->
+        <div class="bg-engine-card border border-engine-border rounded-2xl p-6 space-y-4 relative overflow-hidden">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-mono font-bold text-lg">
+            02
+          </div>
+          <h3 class="font-serif font-bold text-slate-100 text-lg">Ingest into Gemini Notebook</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Log into your UNC Charlotte Enterprise Gemini account. Upload your harvested PDFs and source files into a dedicated Gemini Notebook for automated ground-truth indexing and synthesis.
+          </p>
+          <div class="text-[11px] font-mono text-emerald-400 bg-emerald-950/40 p-3 rounded-xl border border-emerald-800/50">
+            <i class="fa-solid fa-lock text-[10px]"></i> Enterprise Protection: All uploaded files remain private and confidential.
+          </div>
+        </div>
+
+        <!-- Step 3 Card -->
+        <div class="bg-engine-card border border-engine-border rounded-2xl p-6 space-y-4 relative overflow-hidden">
+          <div class="w-10 h-10 rounded-xl bg-crimson-500/10 border border-crimson-500/30 text-crimson-400 flex items-center justify-center font-mono font-bold text-lg">
+            03
+          </div>
+          <h3 class="font-serif font-bold text-slate-100 text-lg">Deploy Custom Gemini Gem</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Use the Gem Architect in Tab 4 to synthesize your primary sources into System Prompt Instructions. Paste these instructions into Gemini's Gem Manager to launch your interactive simulation.
+          </p>
+          <div class="text-[11px] font-mono text-slate-400 bg-slate-950 p-3 rounded-xl border border-slate-800">
+            No API keys required. Operates seamlessly within standard UNC Charlotte Enterprise web interfaces.
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: GEM ARCHITECT & SYSTEM PROMPT BUILDER TOOL -->
+    <!-- ========================================================================= -->
+    <section id="tab-architect" class="hidden space-y-8">
+      
+      <div class="border-b border-engine-border pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brass-500/10 border border-brass-500/30 text-brass-400 text-xs font-mono mb-2">
+          <i class="fa-solid fa-cube"></i> Gem Prompt Synthesizer
+        </div>
+        <h2 class="text-3xl font-serif font-bold text-slate-100">
+          Historical Gem Architect
+        </h2>
+        <p class="text-slate-400 text-sm mt-1 max-w-3xl">
+          Construct structured system instructions for custom Gemini Gems using primary sources. Select a historical persona preset or build your own custom instruction set.
+        </p>
+      </div>
+
+      <!-- Presets Toolbar -->
+      <div class="flex items-center gap-2 flex-wrap bg-engine-card p-4 rounded-2xl border border-engine-border">
+        <span class="text-xs font-mono text-slate-400 mr-2"><i class="fa-solid fa-wand-magic-sparkles text-brass-400"></i> Load Preset Persona:</span>
+        <button onclick="presetGem('ludd')" class="px-3 py-1.5 bg-crimson-950 hover:bg-crimson-900 border border-crimson-800 text-crimson-300 text-xs rounded-xl font-mono flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-hammer"></i> Ned Ludd (1812)
+        </button>
+        <button onclick="presetGem('lovelace')" class="px-3 py-1.5 bg-amber-950 hover:bg-amber-900 border border-amber-800 text-brass-300 text-xs rounded-xl font-mono flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-atom"></i> Ada Lovelace (1843)
+        </button>
+        <button onclick="presetGem('turri')" class="px-3 py-1.5 bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 text-xs rounded-xl font-mono flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-keyboard"></i> Pellegrino Turri (1808)
+        </button>
+        <button onclick="presetGem('thoreau')" class="px-3 py-1.5 bg-teal-950 hover:bg-teal-900 border border-teal-800 text-teal-300 text-xs rounded-xl font-mono flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-tree"></i> H.D. Thoreau (1854)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Form Controls (6 cols) -->
+        <div class="lg:col-span-6 bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-4">
+          <h3 class="font-serif font-bold text-slate-100 text-lg border-b border-engine-border pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-brass-400"></i> Persona Parameters
+          </h3>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="font-mono text-slate-400 block mb-1">Persona Name:</label>
+              <input type="text" id="gem-name" oninput="generateGemPrompt()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-brass-500">
+            </div>
+
+            <div>
+              <label class="font-mono text-slate-400 block mb-1">Historical Role:</label>
+              <input type="text" id="gem-role" oninput="generateGemPrompt()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-brass-500">
+            </div>
+
+            <div>
+              <label class="font-mono text-slate-400 block mb-1">Historical Context & Setting:</label>
+              <input type="text" id="gem-setting" oninput="generateGemPrompt()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-brass-500">
+            </div>
+
+            <div>
+              <label class="font-mono text-slate-400 block mb-1">Primary Source Grounding Framework:</label>
+              <textarea id="gem-grounding" oninput="generateGemPrompt()" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-slate-100 font-mono focus:outline-none focus:border-brass-500"></textarea>
+            </div>
+
+            <div>
+              <label class="font-mono text-slate-400 block mb-1">Social & Economic Stance:</label>
+              <input type="text" id="gem-stance" oninput="generateGemPrompt()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-brass-500">
+            </div>
+
+            <div>
+              <label class="font-mono text-slate-400 block mb-1">Tone & Voice Guidelines:</label>
+              <input type="text" id="gem-tone" oninput="generateGemPrompt()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-brass-500">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Compiled System Instruction Output (6 cols) -->
+        <div class="lg:col-span-6 bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-4 flex flex-col">
+          <div class="flex items-center justify-between border-b border-engine-border pb-3">
+            <h3 class="font-serif font-bold text-slate-100 text-lg flex items-center gap-2">
+              <i class="fa-solid fa-code text-brass-400"></i> Compiled Gem System Instructions
+            </h3>
+            <button onclick="copyGemPrompt()" class="px-3 py-1.5 bg-brass-500 hover:bg-brass-600 text-slate-950 font-bold rounded-xl text-xs transition-all flex items-center gap-1 shadow">
+              <i class="fa-solid fa-copy"></i>
+              <span id="copy-btn-text">Copy Prompt</span>
+            </button>
+          </div>
+
+          <textarea id="gem-output" readonly rows="16" class="w-full flex-1 bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs text-brass-300 leading-relaxed focus:outline-none selection:bg-brass-500 selection:text-black"></textarea>
+          <p class="text-[11px] font-mono text-slate-400 italic">
+            Paste this system instruction into your UNC Charlotte Enterprise Gemini Gem Manager.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: DELIVERABLE & COMPARATIVE MATRIX WORKSPACE -->
+    <!-- ========================================================================= -->
+    <section id="tab-reflection" class="hidden space-y-8">
+      
+      <!-- Section Header -->
+      <div class="border-b border-engine-border pb-5">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brass-500/10 border border-brass-500/30 text-brass-400 text-xs font-mono mb-2">
+          <i class="fa-solid fa-file-pen"></i> Week 2 Module 2.1 Deliverable Assessment
+        </div>
+        <h2 class="text-3xl font-serif font-bold text-slate-100">
+          Comparative Matrix & Reflection Sandbox
+        </h2>
+        <p class="text-slate-400 text-sm mt-1 max-w-3xl">
+          Complete the <strong>Comparative Matrix</strong> below and draft your <strong>300-word entry</strong> evaluating worker resistance, assistive origins, and Lovelace’s Note G regarding computational agency versus modern AGI hype.
+        </p>
+      </div>
+
+      <!-- Part A: Interactive Comparative Matrix -->
+      <div class="bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-4">
+        <h3 class="font-serif font-bold text-slate-100 text-lg flex items-center gap-2 border-b border-engine-border pb-3">
+          <i class="fa-solid fa-table-cells text-brass-400"></i> Part A: Comparative Matrix (Luddite Resistance vs. Lovelace Bounds vs. Modern AI Strikes)
+        </h3>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-engine-border text-brass-400 font-mono uppercase">
+                <th class="p-3">Analytical Dimension</th>
+                <th class="p-3">1811–1816 Luddite Uprising</th>
+                <th class="p-3">1843 Lovelace Note G Dictum</th>
+                <th class="p-3">21st-Century Tech Strikes (SAG-AFTRA, AI Devs)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-engine-border text-slate-300">
+              <tr>
+                <td class="p-3 font-semibold text-slate-100">Core Critique</td>
+                <td class="p-3">Defense against "deceitful malice"—wage degradation and un-fashioned web quality.</td>
+                <td class="p-3">Machines have no pretension to originate anything; they execute what we know how to order.</td>
+                <td class="p-3">Defense of creative labor against generative AI data scraping and likeness replacement.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-100">Primary Artifact</td>
+                <td class="p-3">Declaration of the Framework Knitters (Nottingham, 1812)</td>
+                <td class="p-3">Notes on Babbage's Analytical Engine (Note G, 1843)</td>
+                <td class="p-3">Union Contracts & Generative AI Labor Regulations (2023–2026)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold text-slate-100">AI Literacy Key Takeaway</td>
+                <td class="p-3">Resistance is a political critique of power, not an irrational fear of machines.</td>
+                <td class="p-3">Determinism vs. Agency: Machines calculate patterns without human originative thought.</td>
+                <td class="p-3">Modern tech resistance demands human agency, fair compensation, and ethical boundary setting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part B: Essay Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Writing Area & Editor (7 cols) -->
+        <div class="lg:col-span-7 bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-4">
+          
+          <div class="flex items-center justify-between border-b border-engine-border pb-3">
+            <h3 class="font-serif font-bold text-slate-100 text-lg flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-brass-400"></i> Part B: 300-Word Essay Draft
+            </h3>
+            
+            <!-- Word Counter Badge -->
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono text-slate-400">Word Count:</span>
+              <span id="word-count-badge" class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-brass-400 font-mono text-xs font-bold">
+                0 / 300 words
+              </span>
+            </div>
+          </div>
+
+          <!-- Main Essay Input -->
+          <div>
+            <textarea id="reflection-essay" oninput="updateWordCount()" rows="14" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-100 leading-relaxed focus:outline-none focus:border-brass-500 font-sans shadow-inner placeholder-slate-600" placeholder="Begin writing your analysis... Consider: How does restoring the 1811 historical record of the Luddites change our perspective on modern tech strikes? How does Lovelace's Note G dismantle modern AGI hype regarding machine consciousness?"></textarea>
+          </div>
+
+          <!-- Actions & Exporters -->
+          <div class="flex items-center justify-between pt-2">
+            <div id="word-progress-msg" class="text-xs text-slate-400 italic">
+              Target: ~300 words (Minimum 250 words recommended)
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <button onclick="saveDraft()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-xl text-xs transition-all flex items-center gap-1.5 border border-slate-700">
+                <i class="fa-solid fa-floppy-disk text-brass-400"></i>
+                <span>Save Local Draft</span>
+              </button>
+              <button onclick="exportSubmission()" class="px-4 py-2 bg-brass-500 hover:bg-brass-600 text-slate-950 font-bold rounded-xl text-xs transition-all flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-download"></i>
+                <span>Export Deliverable</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Prompts & Citation Guide (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <div class="bg-engine-card border border-engine-border rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-engine-border pb-3">
+              <h3 class="font-serif font-bold text-slate-100 text-lg flex items-center gap-2">
+                <i class="fa-solid fa-lightbulb text-brass-400"></i> Analytical Reflection Prompts
+              </h3>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-300">
+              
+              <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
+                <p class="font-bold text-brass-400">1. Deconstructing the "Luddite" Myth</p>
+                <p class="text-slate-400 leading-relaxed">
+                  How does moving away from "technophobia" toward a critique of "deceitful malice" change how we view current labor strikes in Hollywood, voice acting, and software engineering?
+                </p>
+              </div>
+
+              <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
+                <p class="font-bold text-emerald-400">2. Assistive Origins & Access</p>
+                <p class="text-slate-400 leading-relaxed">
+                  Drawing on Sara Hendren’s <em>What Can a Body Do?</em> and Turri’s 1808 typewriter, how do adaptive user needs shape core computing modalities?
+                </p>
+              </div>
+
+              <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
+                <p class="font-bold text-brass-400">3. Interrogating AGI Hype with Note G</p>
+                <p class="text-slate-400 leading-relaxed">
+                  Apply Lovelace’s dictum (<em>"The Analytical Engine has no pretensions to originate anything"</em>) to evaluate modern claims of AI consciousness and generative originality.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Citation Helper Card -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <h4 class="font-serif font-bold text-slate-200 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-quote-left text-brass-400"></i> Primary Source Citations
+            </h4>
+            <div class="space-y-2 text-[10px] font-mono text-slate-300">
+              <p class="bg-slate-950 p-2 rounded border border-slate-800">
+                Lovelace, Ada. (1843). <em>Notes on the Analytical Engine (Note G)</em>.
+              </p>
+              <p class="bg-slate-950 p-2 rounded border border-slate-800">
+                Declaration of the Framework Knitters. (1812). <em>Luddite Manifesto</em>. Nottingham.
+              </p>
+              <p class="bg-slate-950 p-2 rounded border border-slate-800">
+                Thoreau, Henry David. (1854). <em>Walden; or, Life in the Woods</em>. Concord: Ticknor and Fields.
+              </p>
+              <p class="bg-slate-950 p-2 rounded border border-slate-800">
+                Hendren, Sara. (2020). <em>What Can a Body Do? How We Meet the Built World</em>. Riverhead Books.
+              </p>
+              <p class="bg-slate-950 p-2 rounded border border-slate-800">
+                Science and Industry Museum. (2019). <em>Programming patterns: the story of the Jacquard loom</em>. Manchester.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer Bar -->
+  <footer class="bg-[#0D1117] border-t border-engine-border py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+      <div class="flex items-center space-x-2">
+        <span class="font-serif font-bold text-slate-300">Human-Centered AI 2100</span>
+        <span>•</span>
+        <span>Gemini Enterprise Historical Simulation Series</span>
+      </div>
+      <div class="font-mono text-[11px] text-slate-500">
+        Module 2.1 • Nottingham & London (1800s–1840s) • UNC Charlotte Data Protected
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ========================================================================= */
+    /* NAVIGATION & TAB SWITCHING LOGIC */
+    /* ========================================================================= */
+    function switchTab(tabId) {
+      const tabs = ['simulation', 'lab', 'workflow', 'architect', 'reflection'];
+      tabs.forEach(id => {
+        const el = document.getElementById(`tab-${id}`);
+        const btn = document.getElementById(`tab-btn-${id}`);
+        if (el) el.classList.add('hidden');
+        if (btn) {
+          btn.classList.remove('bg-brass-500', 'text-slate-950', 'shadow-md');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      const targetTab = document.getElementById(`tab-${tabId}`);
+      const targetBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (targetTab) targetTab.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.add('bg-brass-500', 'text-slate-950', 'shadow-md');
+        targetBtn.classList.remove('text-slate-400');
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+
+    /* ========================================================================= */
+    /* HISTORICAL DUAL SIMULATION LOGIC (NED LUDD & ADA LOVELACE) */
+    /* ========================================================================= */
+    let activePersona = 'ludd';
+
+    const personaConfig = {
+      ludd: {
+        name: "General Ned Ludd",
+        title: "Simulated AI Persona • Spokesperson for Framework Knitters (1812)",
+        avatarIcon: "fa-solid fa-hammer",
+        gaugeLabel: "Worker Resistance Index",
+        badge: "<i class='fa-solid fa-gavel'></i> Nottingham Assizes Court Room (1812)",
+        metric: 85,
+        intro: `
+          <div class="p-4 bg-crimson-950/30 border border-crimson-800/50 rounded-2xl text-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono text-crimson-400 font-bold">
+              <span><i class="fa-solid fa-gavel"></i> NOTTINGHAM ASSIZES COURT (1812)</span>
+              <span>PRIMARY SOURCE: DECLARATION OF THE FRAMEWORK KNITTERS</span>
+            </div>
+            <p class="italic text-xs text-slate-300">
+              "Hear me, Magistrate! You label us 'technophobes' and 'vandals,' yet our hammers break not progress, but 'deceitful malice'! The wide-frame stocking machines are used by greedy masters to cut wages by two-thirds and produce fraudulent, un-fashioned web cloth. We do not hate machinery—we hate machine-enabled tyranny!"
+            </p>
+          </div>
+        `,
+        stances: [
+          { label: "Challenge 'Deceitful Malice'", text: "What do you mean by 'deceitful malice' machinery, General Ludd?" },
+          { label: "Refuse Technophobia Label", text: "How do you respond to factory owners calling your movement anti-technology?" },
+          { label: "Connect to Modern AI Strikes", text: "How does your 1812 resistance reflect modern SAG-AFTRA and software developer strikes?" }
+        ]
+      },
+      lovelace: {
+        name: "Countess Ada Lovelace",
+        title: "Simulated AI Persona • Mathematician & Visionary of Note G (1843)",
+        avatarIcon: "fa-solid fa-atom",
+        gaugeLabel: "Algorithmic Precision Index",
+        badge: "<i class='fa-solid fa-microchip'></i> London Study - Analytical Engine Research",
+        metric: 90,
+        intro: `
+          <div class="p-4 bg-amber-950/30 border border-amber-800/50 rounded-2xl text-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono text-brass-400 font-bold">
+              <span><i class="fa-solid fa-atom"></i> LONDON STUDY (1843)</span>
+              <span>PRIMARY SOURCE: NOTES ON BABBAGE'S ANALYTICAL ENGINE (NOTE G)</span>
+            </div>
+            <p class="italic text-xs text-slate-300">
+              "Welcome to my study. In my Note G, I have delineated the exact boundary of calculating mechanisms. The Analytical Engine has no pretensions whatever to originate anything—it can do whatever we know how to order it to perform. It weaves algebraic patterns, just as the Jacquard loom weaves flowers and leaves."
+            </p>
+          </div>
+        `,
+        stances: [
+          { label: "Ask on Note G Dictum", text: "Lady Lovelace, why can the Analytical Engine never 'originate' original thought?" },
+          { label: "Discuss Bernoulli Numbers", text: "Explain how your 1843 Bernoulli numbers algorithm constitutes the first true computer program." },
+          { label: "Evaluate Modern AGI Hype", text: "How would Note G critique modern claims of Artificial General Intelligence (AGI) consciousness?" }
+        ]
+      }
+    };
+
+    function setSimPersona(personaKey) {
+      activePersona = personaKey;
+      const config = personaConfig[personaKey];
+
+      const btnLudd = document.getElementById('persona-btn-ludd');
+      const btnLovelace = document.getElementById('persona-btn-lovelace');
+
+      if (btnLudd && btnLovelace) {
+        if (personaKey === 'ludd') {
+          btnLudd.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 bg-crimson-700 text-white shadow";
+          btnLovelace.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 text-slate-400 hover:text-slate-200";
+        } else {
+          btnLovelace.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 bg-brass-500 text-slate-950 shadow";
+          btnLudd.className = "px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-2 text-slate-400 hover:text-slate-200";
+        }
+      }
+
+      const nameEl = document.getElementById('sim-persona-name');
+      const titleEl = document.getElementById('sim-persona-title');
+      const iconEl = document.getElementById('sim-avatar-icon');
+      const gaugeEl = document.getElementById('gauge-label');
+      const badgeEl = document.getElementById('persona-context-badge');
+
+      if (nameEl) nameEl.innerText = config.name;
+      if (titleEl) titleEl.innerText = config.title;
+      if (iconEl) iconEl.className = config.avatarIcon;
+      if (gaugeEl) gaugeEl.innerText = config.gaugeLabel;
+      if (badgeEl) badgeEl.innerHTML = config.badge;
+
+      const chatBox = document.getElementById('sim-chat-box');
+      if (chatBox) chatBox.innerHTML = config.intro;
+
+      const stanceBar = document.getElementById('sim-stance-bar');
+      if (stanceBar) {
+        stanceBar.innerHTML = `<span class="text-slate-400 font-mono flex-shrink-0"><i class="fa-solid fa-bolt text-brass-400"></i> Stances:</span>`;
+        config.stances.forEach(s => {
+          const btn = document.createElement('button');
+          btn.className = "px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 whitespace-nowrap text-xs";
+          btn.innerText = s.label;
+          btn.onclick = () => injectStance(s.text);
+          stanceBar.appendChild(btn);
+        });
+      }
+
+      updateMetric(config.metric);
+    }
+
+    function updateMetric(val) {
+      const metricBar = document.getElementById('metric-bar');
+      const metricVal = document.getElementById('metric-val');
+      if (metricBar) metricBar.style.width = `${val}%`;
+      if (metricVal) metricVal.innerText = `${val}%`;
+    }
+
+    function injectStance(text) {
+      const input = document.getElementById('sim-input');
+      if (input) input.value = text;
+    }
+
+    function sendSimMessage() {
+      const input = document.getElementById('sim-input');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendUserDialogue(text);
+      input.value = '';
+
+      setTimeout(() => {
+        generatePersonaReply(text);
+      }, 600);
+    }
+
+    function appendUserDialogue(text) {
+      const chatBox = document.getElementById('sim-chat-box');
+      if (!chatBox) return;
+      const userDiv = document.createElement('div');
+      userDiv.className = 'flex items-start space-x-3 justify-end';
+      userDiv.innerHTML = `
+        <div class="bg-brass-500/10 border border-brass-500/30 rounded-2xl rounded-tr-none p-4 max-w-[85%] text-slate-100 leading-relaxed shadow-sm">
+          <p class="text-xs font-bold text-brass-400 mb-1 text-right">You (Student Researcher):</p>
+          <p>"${escapeHtml(text)}"</p>
+        </div>
+      `;
+      chatBox.appendChild(userDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function generatePersonaReply(userText) {
+      const chatBox = document.getElementById('sim-chat-box');
+      if (!chatBox) return;
+      const lower = userText.toLowerCase();
+      let replyText = "";
+
+      if (activePersona === 'ludd') {
+        if (lower.includes('deceitful') || lower.includes('malice')) {
+          replyText = "'Deceitful malice' refers to machinery operated not to enhance craft quality, but to cut thread quality and slash wages. When factory masters use wide frames to produce un-fashioned web that unravels in the wash, they degrade both worker and consumer!";
+        } else if (lower.includes('strike') || lower.includes('modern') || lower.includes('actor') || lower.includes('ai')) {
+          replyText = "The 21st-century strikes by screenwriters, voice actors, and software engineers echo our 1812 struggle perfectly! Modern tech monopolies use AI models trained on human labor to replace human agency—just as Nottingham stocking masters used wide frames to undermine skilled knitters.";
+        } else {
+          replyText = "We are not opposed to machinery itself! If a machine eases human toil while maintaining fair wages and craft dignity, we welcome it. But when it becomes a weapon of wage degradation, our hammers will speak!";
+        }
+      } else {
+        if (lower.includes('originate') || lower.includes('dictum') || lower.includes('note g')) {
+          replyText = "As I wrote in Note G: 'The Analytical Engine has no pretensions whatever to originate anything.' It can only execute explicit algebraic operations commanded by human intent. It manipulates symbols according to rules, but lacks consciousness or intentionality.";
+        } else if (lower.includes('agi') || lower.includes('consciousness') || lower.includes('hype')) {
+          replyText = "To mistake automated pattern synthesis for human originative thought is a profound philosophical error. Modern LLMs predict tokens based on human text data; they do not 'think' or 'originate' outside the instructions and training fed into their architecture.";
+        } else {
+          replyText = "The engine weaves algebraic patterns just as the Jacquard loom weaves flowers. The beauty lies in the human capacity to translate mathematical laws into mechanical instruction streams.";
+        }
+      }
+
+      const replyDiv = document.createElement('div');
+      replyDiv.className = 'flex items-start space-x-3';
+      const isLudd = activePersona === 'ludd';
+      replyDiv.innerHTML = `
+        <div class="w-8 h-8 rounded-full ${isLudd ? 'bg-crimson-800' : 'bg-amber-700'} flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+          ${isLudd ? 'NL' : 'AL'}
+        </div>
+        <div class="bg-engine-panel border border-engine-border rounded-2xl rounded-tl-none p-4 max-w-[85%] text-slate-200 leading-relaxed shadow-sm">
+          <p class="text-xs font-bold ${isLudd ? 'text-crimson-400' : 'text-brass-400'} mb-1">${isLudd ? 'General Ned Ludd:' : 'Countess Ada Lovelace:'}</p>
+          <p>"${replyText}"</p>
+        </div>
+      `;
+      chatBox.appendChild(replyDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+
+    /* ========================================================================= */
+    /* INTERACTIVE LABORATORY LOGIC (TURRI TYPEWRITER & NOTE G ENGINE) */
+    /* ========================================================================= */
+    function simulateTurriTypewriter() {
+      const inputEl = document.getElementById('turri-input');
+      const display = document.getElementById('carbon-text-display');
+      const note = document.getElementById('turri-mechanics-note');
+      if (!inputEl || !display || !note) return;
+
+      const val = inputEl.value;
+      if (!val) {
+        display.innerHTML = "[Carbon ribbon impression will render here as key levers strike...]";
+        note.innerHTML = "Key Lever Status: Ready. Carbon Ribbon Tension: Optimal.";
+        return;
+      }
+
+      display.innerText = val.toUpperCase();
+      note.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-400"></i> Mechanical Impression Struck: ${val.length} characters pressed onto carbon paper for Countess Carolina Fantoni da Fivizzano.`;
+    }
+
+    function runEngineSimulation() {
+      const algoEl = document.getElementById('engine-algo');
+      const trace = document.getElementById('engine-trace');
+      const status = document.getElementById('engine-status');
+      const verdict = document.getElementById('lovelace-verdict');
+      if (!algoEl || !trace || !status || !verdict) return;
+
+      const algo = algoEl.value;
+      status.innerText = "Executing Stream...";
+
+      if (algo === 'bernoulli') {
+        trace.innerHTML = `
+          > Operational Variable V1 = 1, V2 = 2<br>
+          > Compute Bernoulli Number B_n sequence via Card Chain<br>
+          > Subroutine 7: Result stored in Column 4 [0.08333...]<br>
+          <span class="text-brass-400 font-bold">> Execution complete. Zero spontaneous originative outputs observed.</span>
+        `;
+        verdict.innerText = "Lovelace Note G Confirmed: The Analytical Engine executed the Bernoulli sequence strictly according to ordered variable cards. It originated nothing on its own.";
+      } else if (algo === 'weave') {
+        trace.innerHTML = `
+          > Card 01: Pin Matrix [10101010] -> Raise Warp Threads 1,3,5,7<br>
+          > Shuttle passes Weft Thread<br>
+          > Card 02: Pin Matrix [01010101] -> Raise Warp Threads 2,4,6,8<br>
+          <span class="text-brass-400 font-bold">> Pattern woven deterministically.</span>
+        `;
+        verdict.innerText = "Automated Pattern Execution: Woven patterns follow punch card pin constraints without artisan bodily adaptation.";
+      } else {
+        trace.innerHTML = `
+          > Input Token Stream ingested: ["Machine", "Creativity"]<br>
+          > Matrix Weight Multiplication applied<br>
+          > Highest Probability Token Selected: ["Execution"]<br>
+          <span class="text-brass-400 font-bold">> Statistical next-token prediction executed.</span>
+        `;
+        verdict.innerText = "Modern AI Demystified: The LLM calculates next-token statistical probabilities based on human training data—satisfying Lovelace's Note G bounds.";
+      }
+
+      status.innerText = "Completed";
+    }
+
+
+    /* ========================================================================= */
+    /* GEM ARCHITECT & PROMPT GENERATOR */
+    /* ========================================================================= */
+    function generateGemPrompt() {
+      const nameEl = document.getElementById('gem-name');
+      const roleEl = document.getElementById('gem-role');
+      const settingEl = document.getElementById('gem-setting');
+      const groundingEl = document.getElementById('gem-grounding');
+      const stanceEl = document.getElementById('gem-stance');
+      const toneEl = document.getElementById('gem-tone');
+      const outputEl = document.getElementById('gem-output');
+
+      if (!nameEl || !roleEl || !settingEl || !groundingEl || !stanceEl || !toneEl || !outputEl) return;
+
+      const compiled = `[SYSTEM INSTRUCTION: HISTORICAL PERSONA GEM]
+NAME: ${nameEl.value}
+ROLE: ${roleEl.value}
+HISTORICAL CONTEXT & SETTING: ${settingEl.value}
+
+PRIMARY SOURCE GROUNDING & KNOWLEDGE FRAMEWORK:
+${groundingEl.value}
+
+SOCIAL & ECONOMIC STANCE:
+${stanceEl.value}
+
+INTERACTION & BEHAVIORAL CONSTRAINTS:
+1. Speak in the first-person as ${nameEl.value}.
+2. Maintain strict historical authenticity within ${settingEl.value}.
+3. Tone: ${toneEl.value}
+4. Address student prompts regarding machine agency, labor degradation, assistive input origins, and Lovelace's Note G bounds.
+5. Connect historical 19th-century technological conflicts to modern AI labor debates (e.g., Hollywood strikes, voice acting rights, AGI demystification).`;
+
+      outputEl.value = compiled;
+    }
+
+    function presetGem(type) {
+      const nameEl = document.getElementById('gem-name');
+      const roleEl = document.getElementById('gem-role');
+      const settingEl = document.getElementById('gem-setting');
+      const groundingEl = document.getElementById('gem-grounding');
+      const stanceEl = document.getElementById('gem-stance');
+      const toneEl = document.getElementById('gem-tone');
+
+      if (!nameEl || !roleEl || !settingEl || !groundingEl || !stanceEl || !toneEl) return;
+
+      if (type === 'ludd') {
+        nameEl.value = "General Ned Ludd";
+        roleEl.value = "Nottinghamshire Framework Knitter & Resistance Leader";
+        settingEl.value = "Nottingham, England (1812) - Luddite Uprising";
+        groundingEl.value = "- Declaration of the Framework Knitters (1812)\n- Rejects technophobia myth; fights 'deceitful malice' wide frames\n- Emerson/Thoreau critique: Opposes workers becoming 'tools of their tools'";
+        stanceEl.value = "Demands fair wages, community machine regulation, and links 1812 frame-breaking to modern tech strikes.";
+        toneEl.value = "Fierce, protective of labor dignity, uses trade terms (stocking frame, draw boy).";
+      } else if (type === 'lovelace') {
+        nameEl.value = "Countess Ada Lovelace";
+        roleEl.value = "Mathematician & Computer Visionary";
+        settingEl.value = "London, England (1843) - Notes on Babbage's Analytical Engine";
+        groundingEl.value = "- Note G (1843): 'The Analytical Engine has no pretensions whatever to originate anything'\n- Bernoulli numbers algorithm formulation\n- 'Weaves algebraic patterns just as the Jacquard loom weaves flowers'";
+        stanceEl.value = "Establishes computational bounds; demystifies claims of machine consciousness and AGI hype.";
+        toneEl.value = "Intellectually precise, elegant, visionary, analytical.";
+      } else if (type === 'turri') {
+        nameEl.value = "Pellegrino Turri";
+        roleEl.value = "1808 Inventor of the Tactile Carbon Typewriter";
+        settingEl.value = "Reggio Emilia, Italy (1808) - Developing adaptive letter interface for Countess Carolina Fantoni";
+        groundingEl.value = "- Built early typewriter for Countess Carolina Fantoni da Fivizzano (blind aristocrat)\n- Sara Hendren (What Can a Body Do?): Assistive origins of computing input modalities";
+        stanceEl.value = "Advocates for accessibility as the primary catalyst for user interface innovation.";
+        toneEl.value = "Ingenious, empathetic, focused on physical mechanics and tactile access.";
+      } else if (type === 'thoreau') {
+        nameEl.value = "Henry David Thoreau";
+        roleEl.value = "Transcendentalist Philosopher & Essayist";
+        settingEl.value = "Concord, Massachusetts (1850s) - Walden Pond & Industrial Telegraph/Railroad Era";
+        groundingEl.value = "- Walden (1854): 'Men have become the tools of their tools'\n- Emerson (1847): 'Things are in the saddle, and ride mankind'\n- Critique of industrial speed, telegraphy, and loss of human contemplation";
+        stanceEl.value = "Warns against technology defining human identity and speed replacing deliberation; calls for intentional technological friction.";
+        toneEl.value = "Contemplative, sharp, nature-attuned, aphoristic, quietly radical.";
+      }
+      generateGemPrompt();
+    }
+
+    function copyGemPrompt() {
+      const output = document.getElementById('gem-output');
+      if (!output) return;
+      output.select();
+      document.execCommand('copy');
+      
+      const btnText = document.getElementById('copy-btn-text');
+      if (btnText) {
+        btnText.innerText = "Copied!";
+        setTimeout(() => {
+          btnText.innerText = "Copy Prompt";
+        }, 2000);
+      }
+    }
+
+
+    /* ========================================================================= */
+    /* REFLECTION ESSAY WORKSPACE LOGIC */
+    /* ========================================================================= */
+    function updateWordCount() {
+      const essayEl = document.getElementById('reflection-essay');
+      const badge = document.getElementById('word-count-badge');
+      const msg = document.getElementById('word-progress-msg');
+      if (!essayEl || !badge || !msg) return;
+
+      const text = essayEl.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+
+      badge.innerText = `${words} / 300 words`;
+
+      if (words >= 250 && words <= 350) {
+        badge.className = "px-2.5 py-1 rounded-md bg-emerald-950 border border-emerald-700 text-emerald-400 font-mono text-xs font-bold";
+        msg.innerText = "Optimal word count achieved! Ready for export.";
+      } else if (words > 350) {
+        badge.className = "px-2.5 py-1 rounded-md bg-amber-950 border border-amber-700 text-amber-400 font-mono text-xs font-bold";
+        msg.innerText = "Slightly over target word count. Edit for concise analysis.";
+      } else {
+        badge.className = "px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-brass-400 font-mono text-xs font-bold";
+        msg.innerText = "Target: ~300 words (Minimum 250 words recommended)";
+      }
+    }
+
+    function saveDraft() {
+      const essayEl = document.getElementById('reflection-essay');
+      if (!essayEl) return;
+      localStorage.setItem('hcai2100_week2_draft', essayEl.value);
+      const msg = document.getElementById('word-progress-msg');
+      if (msg) msg.innerText = "Draft saved locally in browser memory!";
+      setTimeout(updateWordCount, 2000);
+    }
+
+    function exportSubmission() {
+      const essayEl = document.getElementById('reflection-essay');
+      if (!essayEl) return;
+      const text = essayEl.value;
+      if (!text.trim()) {
+        const msg = document.getElementById('word-progress-msg');
+        if (msg) msg.innerText = "Cannot export empty essay!";
+        return;
+      }
+
+      const blob = new Blob([
+        `HCAI 2100: Computing, Labor and Power in History and Society - Week 2 Deliverable\n` +
+        `Module 2.1: Resistance, Assistive Origins, and Abstract Engines (1800s–1840s)\n` +
+        `UNC Charlotte Enterprise Gemini Series\n` +
+        `------------------------------------------------------------\n\n` +
+        text
+      ], { type: 'text/plain' });
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'UNC_Charlotte_HCAI2100_Week2_Deliverable.txt';
+      a.click();
+    }
+
+
+    /* ========================================================================= */
+    /* UTILITY FUNCTIONS & INITIALIZATION */
+    /* ========================================================================= */
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    window.onload = function() {
+      setSimPersona('ludd');
+      generateGemPrompt();
+
+      const saved = localStorage.getItem('hcai2100_week2_draft');
+      const essayEl = document.getElementById('reflection-essay');
+      if (saved && essayEl) {
+        essayEl.value = saved;
+        updateWordCount();
+      }
+    };
+  </script>
+</body>
+</html>
